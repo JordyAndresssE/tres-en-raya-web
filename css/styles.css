@@ -1,0 +1,368 @@
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Ocultar visualmente pero mantener accesible */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Encabezado */
+header {
+    background-color: #2563eb;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Contenedor principal */
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Secciones */
+section {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+section h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #2563eb;
+}
+
+/* Formularios */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.form-group input:focus-visible,
+.form-group select:focus-visible {
+    outline: 2px solid #2563eb;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn:focus-visible {
+    outline: 2px solid #2563eb;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+.btn-secondary {
+    background-color: #64748b;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: #475569;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: #b91c1c;
+}
+
+/* Información del juego */
+.game-info {
+    margin-bottom: 20px;
+}
+
+.player-info p,
+.game-stats p {
+    margin-bottom: 8px;
+}
+
+.board-container {
+    margin: 20px 0;
+}
+
+/* Tablero de juego */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.cell {
+    background-color: white;
+    border: 3px solid #ddd;
+    border-radius: 8px;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cell:hover:not(:disabled) {
+    background-color: #f0f0f0;
+    border-color: #2563eb;
+}
+
+.cell:focus-visible {
+    outline: 3px solid #2563eb;
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+}
+
+.cell.x {
+    color: #2563eb;
+}
+
+.cell.o {
+    color: #dc2626;
+}
+
+.cell.winner {
+    background-color: #16a34a;
+    color: white;
+}
+
+/* Mensaje del juego */
+.game-message {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.game-message.victoria {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 2px solid #16a34a;
+}
+
+.game-message.empate {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 2px solid #fbbf24;
+}
+
+/* Botones de acción */
+.game-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Controles de historial */
+.history-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.filter-group select,
+.filter-group input[type="date"] {
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.history-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.history-list {
+    overflow-x: auto;
+}
+
+/* Tabla de historial */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.history-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.history-table tr:hover {
+    background-color: #f9f9f9;
+}
+
+.no-data {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 30px;
+}
+
+/* Pie de página */
+footer {
+    background-color: #64748b;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+/* Responsive para tablets */
+@media (min-width: 768px) {
+    header h1 {
+        font-size: 36px;
+    }
+
+    main {
+        padding: 30px;
+    }
+
+    section {
+        padding: 30px;
+    }
+
+    .game-info {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .board {
+        max-width: 400px;
+    }
+
+    .cell {
+        font-size: 50px;
+        height: 120px;
+    }
+
+    .history-controls {
+        flex-direction: row;
+        align-items: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .filter-group {
+        flex: 1;
+        min-width: 150px;
+    }
+}
+
+/* Responsive para pantallas grandes */
+@media (min-width: 1024px) {
+    .board {
+        max-width: 450px;
+    }
+
+    .cell {
+        font-size: 60px;
+        height: 140px;
+    }
+}

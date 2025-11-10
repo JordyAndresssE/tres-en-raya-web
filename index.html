@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Juego de tres en raya con registro de partidas">
+    <title>Tres en Raya - Juego Interactivo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Tres en Raya</h1>
+        <p>Juego por Jordy Andres Espinoza</p>
+    </header>
+    
+    <main>
+        <!-- Sección de configuración inicial -->
+        <section id="config" class="config-section">
+            <h2>Configuración de la Partida</h2>
+            <form id="configForm">
+                <div class="form-group">
+                    <label for="player1">Nombre Jugador 1 (X):</label>
+                    <input 
+                        type="text" 
+                        id="player1" 
+                        name="player1" 
+                        required
+                        minlength="2"
+                        maxlength="20"
+                        placeholder="Ej: Andrés"
+                        aria-required="true">
+                </div>
+                
+                <div class="form-group">
+                    <label for="player2">Nombre Jugador 2 (O):</label>
+                    <input 
+                        type="text" 
+                        name="player2" 
+                        id="player2"
+                        required
+                        minlength="2"
+                        maxlength="20"
+                        placeholder="Ej: María"
+                        aria-required="true">
+                </div>
+                
+                <div class="form-group">
+                    <label for="firstPlayer">¿Quién empieza?</label>
+                    <select id="firstPlayer" name="firstPlayer" required>
+                        <option value="">-- Selecciona quién empieza --</option>
+                        <option value="1">Jugador 1 (X)</option>
+                        <option value="2">Jugador 2 (O)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Iniciar Partida</button>
+            </form>
+        </section>
+
+        <!-- Sección del juego -->
+        <section id="game" class="game-section" hidden>
+            <h2 class="visually-hidden">Área de Juego</h2>
+            <div class="game-info">
+                <div class="player-info">
+                    <p><strong>Jugador 1 (X):</strong> <span id="player1Name"></span></p>
+                    <p><strong>Jugador 2 (O):</strong> <span id="player2Name"></span></p>
+                </div>
+                
+                <div class="game-stats">
+                    <p><strong>Turno:</strong> <span id="currentTurn" aria-live="polite"></span></p>
+                    <p><strong>Movimientos:</strong> <span id="moveCount">0</span></p>
+                    <p><strong>Tiempo:</strong> <span id="timer" aria-live="polite">00:00</span></p>
+                </div>
+            </div>
+
+            <div class="board-container">
+                <div id="board" class="board" role="grid" aria-label="Tablero de tres en raya">
+                    <button class="cell" data-index="0" aria-label="Celda 1"></button>
+                    <button class="cell" data-index="1" aria-label="Celda 2"></button>
+                    <button class="cell" data-index="2" aria-label="Celda 3"></button>
+                    <button class="cell" data-index="3" aria-label="Celda 4"></button>
+                    <button class="cell" data-index="4" aria-label="Celda 5"></button>
+                    <button class="cell" data-index="5" aria-label="Celda 6"></button>
+                    <button class="cell" data-index="6" aria-label="Celda 7"></button>
+                    <button class="cell" data-index="7" aria-label="Celda 8"></button>
+                    <button class="cell" data-index="8" aria-label="Celda 9"></button>
+                </div>
+                
+                <div id="gameMessage" class="game-message" role="status" aria-live="assertive"></div>
+            </div>
+
+            <div class="game-actions">
+                <button id="btnRematch" class="btn btn-secondary" disabled>Revancha</button>
+                <button id="btnNewGame" class="btn btn-primary">Nuevo Juego</button>
+            </div>
+        </section>
+
+        <!-- Sección de historial -->
+        <section id="history" class="history-section">
+            <h2>Historial de Partidas</h2>
+            
+            <div class="history-controls">
+                <div class="filter-group">
+                    <label for="filterWinner">Filtrar por ganador:</label>
+                    <select id="filterWinner">
+                        <option value="all">Todos</option>
+                        <option value="player1">Jugador 1</option>
+                        <option value="player2">Jugador 2</option>
+                        <option value="empate">Empate</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filterDateFrom">Desde:</label>
+                    <input type="date" id="filterDateFrom">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filterDateTo">Hasta:</label>
+                    <input type="date" id="filterDateTo">
+                </div>
+                
+                <button id="btnApplyFilters" class="btn btn-secondary">Aplicar Filtros</button>
+            </div>
+
+            <div class="history-actions">
+                <button id="btnExport" class="btn btn-secondary">Exportar JSON</button>
+                <button id="btnClearHistory" class="btn btn-danger">Limpiar Historial</button>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <p class="no-data">No hay partidas registradas aún.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Tres en raya -- Jordy Espinoza</p>
+    </footer>
+
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>
