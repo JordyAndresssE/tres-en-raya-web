@@ -1,66 +1,50 @@
-# Tres en Raya - Proyecto Final
+# Tres en Raya
 
-**Asignatura:** Fundamentos de Programación Web  
-**Estudiante:** Jordy Andres Espinoza  
-**Fecha:** Noviembre 2025
+Proyecto final de la asignatura Fundamentos de Programación Web. Juego de tres en raya para dos personas desarrollado con HTML5, CSS3 y JavaScript sin librerías externas. Los jugadores ingresan sus nombres y cada partida se guarda en el navegador para consultar el historial.
 
-## Descripción del Juego
+**Estudiante:** Jordy Andres Espinoza
+**Fecha:** noviembre de 2025
 
-Desarrolle un juego clásico de tres en raya (también conocido como tic-tac-toe) usando completamente HTML5, CSS3 y JavaScript sin usar ninguna librería externa. El juego permite que dos personas jueguen entre sí ingresando sus nombres, y guarda todas las partidas en el navegador para poder ver un historial completo.
+## Funcionalidades
 
-## ¿Cómo ejecutar el proyecto?
+- Partidas entre dos jugadores con nombre.
+- Cronómetro y conteo de movimientos.
+- Detección de victoria y empate.
+- Historial de partidas guardado en `localStorage`.
 
-Como use modulos de JavaScript (import/export), no se puede abrir directamente haciendo doble clic en el archivo HTML. Se necesita usar un servidor local.
+## Tecnologías
 
-### Opción 1: Usando Python (recomendado)
+- HTML5
+- CSS3 con diseño responsive mediante media queries
+- JavaScript con módulos ES (`import` y `export`)
+- Web Storage API (`localStorage`)
 
-Con Python instalado en la computadora:
+## Estructura
 
-1. Abre la terminal o PowerShell
-2. Ve a la carpeta del proyecto:
-   ```
-   cd C:\Users\jordy\Desktop\tresenraya
-   ```
-3. Ejecuta este comando:
-   ```
-   python -m http.server 8000
-   ```
-4. Abre tu navegador y ve a: `http://localhost:8000`
-
-### Opción 2: Usando Live Server en VS Code
-
-1. Instalando la extensión "Live Server" en Visual Studio Code
-2. Se abre la carpeta del proyecto en VS Code
-3. Haz clic derecho en el archivo index.html
-4. Selecciona "Open with Live Server"
-5. El navegador se abrirá automáticamente
-
-### Opción 3: Usando Node.js
-
-Con Node.js instalado:
-```
-npx http-server -p 8000
+```text
+index.html        Página principal del juego
+css/styles.css    Estilos
+js/game.js        Lógica del juego: turnos, victorias, cronómetro e interfaz
+js/storage.js     Lectura y escritura del historial en localStorage
 ```
 
-## Decisiones Técnicas
+## Ejecución
 
-### ¿Por qué localStorage y no IndexedDB?
+Como el proyecto usa módulos de JavaScript, no puede abrirse directamente desde el archivo HTML. Hay que servirlo con un servidor local desde la carpeta del proyecto:
 
-Decidi usar **localStorage** por las siguientes razones:
+```bash
+python -m http.server 8000
+```
 
-1. **Simplicidad:** localStorage es mucho más fácil de usar que IndexedDB. Solo necesité usar `setItem()` y `getItem()` para guardar y leer datos.
+Luego abre `http://localhost:8000`. También funcionan la extensión Live Server de Visual Studio Code o `npx http-server -p 8000`.
 
-2. **Suficiente para el proyecto:** El historial de partidas no va a ser tan grande (probablemente menos de 100 partidas), entonces no necesité una base de datos compleja.
+## Decisiones técnicas
 
-3. **Aprendizaje:** Como es un proyecto de fundamentos, localStorage fue más apropiado para demostrar que entiendo el concepto de persistencia sin complicarme con APIs asíncronas.
+### Persistencia con localStorage
 
-4. **Compatibilidad:** Todos los navegadores modernos soportan localStorage sin problemas.
+Se eligió `localStorage` en lugar de IndexedDB porque el historial es pequeño, la API es sencilla (`setItem` y `getItem`) y todos los navegadores modernos la soportan. IndexedDB sería más adecuado si hubiera que guardar miles de partidas o hacer búsquedas complejas.
 
-**Nota:** Si el proyecto necesitara guardar miles de partidas o hacer busquedas muy complejas, entonces si hubiera usado IndexedDB.
-
-### Estructura de los datos guardados
-
-Guarde cada partida como un objeto JSON con esta estructura:
+Cada partida se guarda como un objeto JSON bajo la clave `ppw-tresenraya:partidas`:
 
 ```json
 {
@@ -73,48 +57,20 @@ Guarde cada partida como un objeto JSON con esta estructura:
 }
 ```
 
-**Explicación de cada campo:**
-- jugador1: nombre del jugador que usa X
-- jugador2: nombre del jugador que usa O
-- ganador: nombre del ganador o "Empate" si nadie ganó
-- duracion: tiempo que duró la partida en formato mm:ss
-- movimientos: cuántas jugadas se hicieron (mínimo 5, máximo 9)
-- fecha: fecha y hora exacta en formato ISO 8601
-
-Guardé todo en localStorage con la clave `ppw-tresenraya:partidas` para no chocar con otros datos que puedan estar guardados en el navegador.
+- `jugador1` y `jugador2`: jugadores con X y con O.
+- `ganador`: nombre del ganador o `Empate`.
+- `duracion`: duración en formato mm:ss.
+- `movimientos`: jugadas realizadas, entre 5 y 9.
+- `fecha`: fecha y hora en formato ISO 8601.
 
 ### Separación en módulos
 
-Dividí el código JavaScript en dos archivos:
+La lógica del juego (`game.js`) está separada del almacenamiento (`storage.js`) para que el código sea más fácil de entender y mantener.
 
-- **game.js:** Toda la lógica del juego (turnos, victorias, cronómetro, interfaz)
-- **storage.js:** Solo las funciones para guardar y leer del localStorage
+## Aprendizajes
 
-Separar el código de esta forma hizo que fuera más fácil de entender y mantener.
-
-## Estructura de Archivos
-
-tresenraya/
-│
-├── index.html              # Página principal del juego
-├── README.md              # Este archivo
-│
-├── css/
-│   └── styles.css         # Todos los estilos del proyecto
-│
-├── js/
-│   ├── game.js           # Lógica principal del juego
-│   └── storage.js        # Funciones para localStorage
-│
-└── assets/
-    ├── 
-
-
-## Conclusiones
-
-Este proyecto me ayudó a entender mejor cómo funcionan:
-- La manipulación del DOM con JavaScript puro
-- El almacenamiento local en el navegador
-- El diseño responsive con media queries
-- La importancia de la accesibilidad web
-- La organización de código en módulos
+- Manipulación del DOM con JavaScript puro.
+- Almacenamiento local en el navegador.
+- Diseño responsive con media queries.
+- Accesibilidad web.
+- Organización del código en módulos.
